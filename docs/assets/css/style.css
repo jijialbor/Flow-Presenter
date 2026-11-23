@@ -295,6 +295,9 @@ button { font: inherit; }
 .platform-card > .icon { flex: none; width: 28px; height: 28px; color: var(--accent-soft); }
 .platform-card .h4 { margin: 0 0 0.35rem; }
 .platform-card p { margin: 0; }
+.platform-card .btn { margin: 0.9rem 0 0.5rem; }
+.platform-card .steps { margin-top: 1rem; }
+.platform-card .steps li:last-child { padding-bottom: 0; }
 .badge-soft { background: var(--accent-tint); color: var(--accent-soft); }
 .badge { font-style: normal; font-size: 0.7rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--accent); color: #140f22; margin-left: 0.4rem; vertical-align: middle; }
 

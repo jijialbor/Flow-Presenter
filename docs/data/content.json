@@ -179,15 +179,23 @@
     "description": "Start improving your church presentation experience with FLOW Presenter. Download the latest available version and follow the installation instructions.",
     "notice": "FLOW Presenter is free software. No payment or donation is required to download or use it.",
     "platform_note": "For Windows 10 (version 1809) or later, 64-bit. Also works on Windows 11.",
-    "macos_note": "A macOS version of FLOW Presenter is coming soon.",
+    "macos_note": "For Apple Silicon Macs (M1 or newer) with macOS 15 or later.",
+    "macos_steps": "Open the downloaded .dmg file and drag Flow Presenter into Applications.\nOpen Flow Presenter. The first time, macOS blocks it because the app is not signed with a paid Apple account.\nGo to System Settings > Privacy & Security, scroll down and click Open Anyway. This is needed only once.",
     "requirements": "Windows 10 (version 1809 or newer) or Windows 11, 64-bit\n64-bit (x64) dual-core processor\n4 GB RAM (8 GB recommended for HD/4K video)\nAbout 400 MB of free disk space\nScreen resolution of 1280 × 720 or higher\nA second display or projector for presenting (recommended)",
     "install_steps": "Download the installer using the button above.\nOpen the downloaded file to start the setup.\nFollow the steps in the installer.\nOpen FLOW Presenter from your Start menu or desktop shortcut.",
     "releases": [
       {
         "version": "1.2.1",
         "date": "2026-11-23",
-        "size": "73 MB",
+        "size": "74 MB",
         "url": "https://jijialbor.github.io/Flow-Presenter/assets/downloads/JPHON-Flow-Presenter-Setup-1.2.1.exe",
+        "notes": ""
+      },
+      {
+        "version": "1.2.1",
+        "date": "2026-11-23",
+        "size": "75 MB",
+        "url": "https://jijialbor.github.io/Flow-Presenter/assets/downloads/JPHON-Flow-Presenter-1.2.1-Apple-Silicon.dmg",
         "notes": ""
       }
     ]

@@ -55,7 +55,9 @@
   const icon = (name, cls = 'icon') =>
     `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.star}</svg>`;
 
-  const latestRelease = (c) => (c.download.releases || []).find((r) => filled(r.version)) || null;
+  const isMac = (r) => /\.(dmg|pkg)(?:[?#].*)?$/i.test(String(r.url || r.file || '').trim());
+  const latestRelease = (c) => (c.download.releases || []).find((r) => filled(r.version) && !isMac(r)) || null;
+  const latestMac = (c) => (c.download.releases || []).find((r) => filled(r.version) && isMac(r) && releaseLink(r)) || null;
   const releaseLink = (r) => safeUrl(r.url) || asset(r.file);
 
   const pageHero = (eyebrow, title, lead, warm) => `
@@ -246,6 +248,7 @@
     download(c) {
       const d = c.download;
       const latest = latestRelease(c);
+      const mac = latestMac(c);
       const releases = (d.releases || []).filter((r) => filled(r.version));
       const req = lines(d.requirements);
       const steps = lines(d.install_steps);
@@ -276,7 +279,12 @@
         <div class="download-grid">
           <article class="download-card reveal">${main}</article>
           <div class="download-side">
-            ${filled(d.macos_note) ? `<article class="card platform-card reveal">${icon('apple')}<div><h2 class="h4">macOS <em class="badge badge-soft">Coming soon</em></h2><p class="small muted">${esc(d.macos_note)}</p></div></article>` : ''}
+            ${mac ? `<article class="card platform-card reveal">${icon('apple')}<div><h2 class="h4">macOS <em class="badge badge-soft">v${esc(mac.version)}</em></h2>
+              ${filled(d.macos_note) ? `<p class="small muted">${esc(d.macos_note)}</p>` : ''}
+              <a class="btn btn-primary" href="${esc(releaseLink(mac))}" rel="noopener" download>${icon('download', 'icon icon-sm')}DOWNLOAD FOR MAC</a>
+              ${filled(mac.size) ? `<p class="small muted">File size: ${esc(mac.size)}</p>` : ''}
+              ${lines(d.macos_steps).length ? `<ol class="steps small">${lines(d.macos_steps).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}</div></article>`
+            : filled(d.macos_note) ? `<article class="card platform-card reveal">${icon('apple')}<div><h2 class="h4">macOS <em class="badge badge-soft">Coming soon</em></h2><p class="small muted">${esc(d.macos_note)}</p></div></article>` : ''}
             ${req.length ? `<article class="card reveal"><h2 class="h4">System requirements</h2><ul class="plain-list">${req.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></article>` : ''}
             ${steps.length ? `<article class="card reveal"><h2 class="h4">Installation instructions</h2><ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
               <p class="small muted mt">Need help? See the <a href="tutorial.html">tutorials</a>.</p></article>` : ''}
@@ -285,11 +293,12 @@
         ${releases.length ? `<div class="history reveal"><h2 class="h3">Version history</h2>
           ${releases.map((r, i) => {
             const rl = releaseLink(r);
+            const newest = r === latest || r === mac;
             return `<details class="release"${i === 0 ? ' open' : ''}>
-              <summary><span class="release-v">v${esc(r.version)}${i === 0 ? ' <em class="badge">Latest</em>' : ''}</span>
+              <summary><span class="release-v">v${esc(r.version)}${isMac(r) ? ' for macOS' : ''}${newest ? ' <em class="badge">Latest</em>' : ''}</span>
               <span class="muted small">${esc(fmtDate(r.date))}${filled(r.size) ? ' · ' + esc(r.size) : ''}</span></summary>
               ${lines(r.notes).length ? `<ul class="plain-list">${lines(r.notes).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-              ${rl && i > 0 ? `<a class="small" href="${esc(rl)}" rel="noopener" download>Download v${esc(r.version)}</a>` : ''}
+              ${rl && !newest ? `<a class="small" href="${esc(rl)}" rel="noopener" download>Download v${esc(r.version)}</a>` : ''}
             </details>`;
           }).join('')}</div>` : ''}
       </div></section>`;

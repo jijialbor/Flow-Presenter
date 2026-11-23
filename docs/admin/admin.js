@@ -111,11 +111,12 @@
         { title: 'Download page', fields: [
           F('download.title', 'Headline'), F('download.description', 'Description', 'textarea'), F('download.notice', 'Free software notice', 'textarea'),
           F('download.platform_note', 'Windows note (under the download button)', 'text', { hint: 'Leave empty to hide.' }),
-          F('download.macos_note', 'macOS "Coming soon" text', 'textarea', { hint: 'Leave empty to hide the macOS card (e.g. once a Mac version is released).' }),
+          F('download.macos_note', 'macOS text', 'textarea', { hint: 'Shown on the macOS card. The card has a download button when a .dmg is in the release list; otherwise it says "Coming soon".' }),
+          F('download.macos_steps', 'macOS installation steps', 'textarea', { hint: 'One step per line. Shown under the Mac download button.' }),
           F('download.requirements', 'System requirements', 'textarea', { hint: 'One per line. The section is hidden while empty.' }),
           F('download.install_steps', 'Installation instructions', 'textarea', { hint: 'One step per line.' }),
         ] },
-        { title: 'Releases (newest first)', note: 'Upload the installer to GitHub Releases (repository → Releases → Draft a new release), then paste the file link here. The first release in the list is shown as the latest.', fields: [
+        { title: 'Releases (newest first)', note: 'Upload the installer to GitHub Releases (repository → Releases → Draft a new release), then paste the file link here. The first Windows release and the first Mac release (a link ending in .dmg) in the list are shown as the latest.', fields: [
           F('download.releases', 'Versions', 'list', { titleKey: 'version', titlePrefix: 'v',
             item: [F('version', 'Version (e.g. 1.0.0)'), F('date', 'Release date', 'date'), F('size', 'File size (e.g. 85 MB)'),
               F('url', 'Download link (installer URL)', 'url'), F('notes', "What's new", 'textarea', { hint: 'One change per line.' })],
