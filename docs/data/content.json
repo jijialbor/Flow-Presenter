@@ -189,7 +189,7 @@
         "date": "2026-12-21",
         "size": "73 MB",
         "url": "https://jijialbor.github.io/Flow-Presenter/assets/downloads/JPHON-Flow-Presenter-Setup-1.2.2.exe",
-        "notes": ""
+        "notes": "New: TV Output (Wi-Fi). Show the Stage display, with its stage themes, on TVs connected to the same Wi-Fi network.\nTV Output also works for the Audience picture, not just the Stage (Display Config > Output > TV Output).\nSmoother slide changes, with less stutter during fades.\nLighter on the computer when using NDI and TV outputs."
       },
       {
         "version": "1.2.1",
