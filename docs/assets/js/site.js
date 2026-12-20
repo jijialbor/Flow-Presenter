@@ -50,6 +50,7 @@
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     check: '<path d="m5 12 5 5 9-10"/>',
     windows: '<path d="M3 5.5 10.5 4.5v7H3zM12.5 4.2 21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/>',
+    tv: '<rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8M12 17.5V21"/>',
     apple: '<path d="M16.5 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.4-3.7zM14.2 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/>',
   };
   const icon = (name, cls = 'icon') =>
@@ -252,6 +253,7 @@
       const releases = (d.releases || []).filter((r) => filled(r.version));
       const req = lines(d.requirements);
       const steps = lines(d.install_steps);
+      const tvLink = safeUrl(d.tv_url) || asset(d.tv_file);
       let main;
       if (latest) {
         const link = releaseLink(latest);
@@ -285,6 +287,11 @@
               ${filled(mac.size) ? `<p class="small muted">File size: ${esc(mac.size)}</p>` : ''}
               ${lines(d.macos_steps).length ? `<ol class="steps small">${lines(d.macos_steps).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}</div></article>`
             : filled(d.macos_note) ? `<article class="card platform-card reveal">${icon('apple')}<div><h2 class="h4">macOS <em class="badge badge-soft">Coming soon</em></h2><p class="small muted">${esc(d.macos_note)}</p></div></article>` : ''}
+            ${tvLink ? `<article class="card platform-card reveal">${icon('tv')}<div><h2 class="h4">${esc(d.tv_title || 'Stage Receiver for Smart TV')}${filled(d.tv_version) ? ` <em class="badge badge-soft">v${esc(d.tv_version)}</em>` : ''}</h2>
+              ${filled(d.tv_note) ? `<p class="small muted">${esc(d.tv_note)}</p>` : ''}
+              <a class="btn btn-primary" href="${esc(tvLink)}" rel="noopener" download>${icon('download', 'icon icon-sm')}DOWNLOAD FOR SMART TV</a>
+              ${filled(d.tv_size) ? `<p class="small muted">File size: ${esc(d.tv_size)}</p>` : ''}
+              ${lines(d.tv_steps).length ? `<ol class="steps small">${lines(d.tv_steps).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}</div></article>` : ''}
             ${req.length ? `<article class="card reveal"><h2 class="h4">System requirements</h2><ul class="plain-list">${req.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></article>` : ''}
             ${steps.length ? `<article class="card reveal"><h2 class="h4">Installation instructions</h2><ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
               <p class="small muted mt">Need help? See the <a href="tutorial.html">tutorials</a>.</p></article>` : ''}

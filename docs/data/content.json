@@ -181,6 +181,12 @@
     "platform_note": "For Windows 10 (version 1809) or later, 64-bit. Also works on Windows 11.",
     "macos_note": "For Apple Silicon Macs (M1 or newer) with macOS 15 or later.",
     "macos_steps": "Open the downloaded .dmg file and drag Flow Presenter into Applications.\nOpen Flow Presenter. The first time, macOS blocks it because the app is not signed with a paid Apple account.\nGo to System Settings > Privacy & Security, scroll down and click Open Anyway. This is needed only once.",
+    "tv_title": "Stage Receiver for Smart TV",
+    "tv_version": "1.0.0",
+    "tv_size": "1.5 MB",
+    "tv_url": "https://jijialbor.github.io/Flow-Presenter/assets/downloads/JPHON-Stage-Receiver-1.0.0.apk",
+    "tv_note": "New with Flow Presenter 1.2.2. A free companion app that turns an Android TV or Google TV into a wireless stage monitor, showing lyrics, timer and stage messages from Flow Presenter. For Android TV / Google TV (Android 6.0 or newer). It does not run on Samsung (Tizen) or LG (webOS) TVs.",
+    "tv_steps": "Download the .apk file and copy it to a USB flash drive.\nOn the TV, allow installing apps from unknown sources (usually Settings > Apps > Security & restrictions; the name differs between TV brands).\nPlug the USB drive into the TV, open the .apk with a file manager app and install it.\nConnect the TV and the presenting computer to the same network, then open JPHON Stage Receiver on the TV.\nOn the TV, choose your computer. In Flow Presenter, go to Display Config > Output > TV Output (Wi-Fi) and type the 4-digit code shown on the TV.",
     "requirements": "Windows 10 (version 1809 or newer) or Windows 11, 64-bit\n64-bit (x64) dual-core processor\n4 GB RAM (8 GB recommended for HD/4K video)\nAbout 400 MB of free disk space\nScreen resolution of 1280 × 720 or higher\nA second display or projector for presenting (recommended)",
     "install_steps": "Download the installer using the button above.\nOpen the downloaded file to start the setup.\nFollow the steps in the installer.\nOpen FLOW Presenter from your Start menu or desktop shortcut.",
     "releases": [
@@ -189,7 +195,7 @@
         "date": "2026-12-21",
         "size": "73 MB",
         "url": "https://jijialbor.github.io/Flow-Presenter/assets/downloads/JPHON-Flow-Presenter-Setup-1.2.2.exe",
-        "notes": "New: TV Output (Wi-Fi). Show the Stage display, with its stage themes, on TVs connected to the same Wi-Fi network.\nTV Output also works for the Audience picture, not just the Stage (Display Config > Output > TV Output).\nSmoother slide changes, with less stutter during fades.\nLighter on the computer when using NDI and TV outputs."
+        "notes": "New: TV Output (Wi-Fi). Show the Stage display, with its stage themes, on Android TV / Google TV sets on the same network, using the free Stage Receiver for Smart TV app (download it on this page).\nTV Output also works for the Audience picture, not just the Stage (Display Config > Output > TV Output).\nSmoother slide changes, with less stutter during fades.\nLighter on the computer when using NDI and TV outputs."
       },
       {
         "version": "1.2.1",
