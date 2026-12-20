@@ -185,10 +185,10 @@
     "install_steps": "Download the installer using the button above.\nOpen the downloaded file to start the setup.\nFollow the steps in the installer.\nOpen FLOW Presenter from your Start menu or desktop shortcut.",
     "releases": [
       {
-        "version": "1.2.1",
-        "date": "2026-11-23",
-        "size": "74 MB",
-        "url": "https://jijialbor.github.io/Flow-Presenter/assets/downloads/JPHON-Flow-Presenter-Setup-1.2.1.exe",
+        "version": "1.2.2",
+        "date": "2026-12-21",
+        "size": "73 MB",
+        "url": "https://jijialbor.github.io/Flow-Presenter/assets/downloads/JPHON-Flow-Presenter-Setup-1.2.2.exe",
         "notes": ""
       },
       {
