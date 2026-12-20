@@ -183,7 +183,7 @@
     "macos_steps": "Open the downloaded .dmg file and drag Flow Presenter into Applications.\nOpen Flow Presenter. The first time, macOS blocks it because the app is not signed with a paid Apple account.\nGo to System Settings > Privacy & Security, scroll down and click Open Anyway. This is needed only once.",
     "tv_title": "Stage Receiver for Smart TV",
     "tv_version": "1.0.0",
-    "tv_size": "1.5 MB",
+    "tv_size": "221 KB",
     "tv_url": "https://jijialbor.github.io/Flow-Presenter/assets/downloads/JPHON-Stage-Receiver-1.0.0.apk",
     "tv_note": "New with Flow Presenter 1.2.2. A free companion app that turns an Android TV or Google TV into a wireless stage monitor, showing lyrics, timer and stage messages from Flow Presenter. For Android TV / Google TV (Android 6.0 or newer). It does not run on Samsung (Tizen) or LG (webOS) TVs.",
     "tv_steps": "Download the .apk file and copy it to a USB flash drive.\nOn the TV, allow installing apps from unknown sources (usually Settings > Apps > Security & restrictions; the name differs between TV brands).\nPlug the USB drive into the TV, open the .apk with a file manager app and install it.\nConnect the TV and the presenting computer to the same network, then open JPHON Stage Receiver on the TV.\nOn the TV, choose your computer. In Flow Presenter, go to Display Config > Output > TV Output (Wi-Fi) and type the 4-digit code shown on the TV.",
